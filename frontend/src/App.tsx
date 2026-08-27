@@ -16,6 +16,7 @@ import LoginPage from './pages/LoginPage'
 import SignupPage from './pages/SignupPage'
 import AuthCallback from './pages/AuthCallback'
 import DashboardPage from './pages/dashboard/DashboardPage'
+import SettingsPage from './pages/dashboard/SettingsPage'
 
 import PropertiesDashboardPage from './pages/properties/PropertiesDashboardPage'
 import AddPropertyPage from './pages/properties/AddPropertyPage'
@@ -47,6 +48,11 @@ function App() {
           <Route
             path="/dashboard"
             element={<DashboardPage />}
+          />
+
+          <Route
+            path="/dashboard/settings"
+            element={<SettingsPage />}
           />
 
 
