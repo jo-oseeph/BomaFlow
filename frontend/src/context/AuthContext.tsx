@@ -37,6 +37,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+let backendUserRequest: Promise<void> | null = null;
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -45,23 +47,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   async function loadBackendUser() {
+    if (backendUserRequest) {
+      return backendUserRequest;
+    }
+
+    backendUserRequest = (async () => {
+      try {
+        const response = await getCurrentUser();
+
+        setProfile(response.data.profile);
+        setRole(response.data.role);
+      } catch (error) {
+        console.error("Failed to load backend user", error);
+
+        setProfile(null);
+        setRole(null);
+      }
+    })();
+
     try {
-      const response = await getCurrentUser();
-
-      setProfile(response.data.profile);
-      setRole(response.data.role);
-    } catch (error) {
-      console.error("Failed to load backend user", error);
-
-      setProfile(null);
-      setRole(null);
+      await backendUserRequest;
+    } finally {
+      backendUserRequest = null;
     }
   }
 
   useEffect(() => {
+    let disposed = false;
+    const deferredLoads = new Set<ReturnType<typeof setTimeout>>();
+
     async function initializeAuth() {
       const { data } = await supabase.auth.getSession();
       const currentSession = data.session;
+
+      if (disposed) {
+        return;
+      }
 
       setSession(currentSession);
       setUser(currentSession?.user ?? null);
@@ -90,9 +111,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // is safe, but any code path that touches supabase.auth.*
         // again (e.g. via the axios interceptor) would deadlock
         // without this deferral.
-        setTimeout(() => {
+        const timeoutId = setTimeout(() => {
+          deferredLoads.delete(timeoutId);
           void loadBackendUser();
         }, 0);
+        deferredLoads.add(timeoutId);
       } else {
         setProfile(null);
         setRole(null);
@@ -102,6 +125,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     return () => {
+      disposed = true;
+      deferredLoads.forEach(clearTimeout);
       subscription.unsubscribe();
     };
   }, []);
