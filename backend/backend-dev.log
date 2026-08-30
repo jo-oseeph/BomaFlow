@@ -1,0 +1,55 @@
+
+> backend@1.0.0 dev
+> tsx watch src/server.ts
+
+◇ injected env (8) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+Loaded environment variables: [
+  'DATABASE_URL',
+  'DIRECT_URL',
+  'NODE_ENV',
+  'PORT',
+  'SUPABASE_ANON_KEY',
+  'SUPABASE_PROJECT_ID',
+  'SUPABASE_SERVICE_ROLE_KEY',
+  'SUPABASE_URL'
+]
+[2026-08-30 22:55:06.392 +0300] [32mINFO[39m: [36mBomaFlow API server started[39m
+    [35mport[39m: 5000
+    [35menvironment[39m: "development"
+[2026-08-30 22:55:20.998 +0300] [32mINFO[39m: [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 1,
+      "method": "GET",
+      "url": "/api/v1",
+      "query": {},
+      "params": {},
+      "headers": {
+        "user-agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9168",
+        "host": "localhost:5000",
+        "connection": "Keep-Alive"
+      },
+      "remoteAddress": "::1",
+      "remotePort": 56595
+    }
+    [35mres[39m: {
+      "statusCode": 404,
+      "headers": {
+        "content-security-policy": "default-src 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "access-control-allow-origin": "*",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": 145,
+        "vary": "Accept-Encoding"
+      }
+    }
+    [35mresponseTime[39m: 5
